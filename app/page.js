@@ -4,11 +4,13 @@ import { app,firestore } from '@/lib/firebase';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
+import Users from './components/Users';
 
 function page() {
   const auth = getAuth(app);
   const [user, setUser] = useState(null);
   const router = useRouter();
+  const [selectedChatroom, setSelectedChatroom] = useState(null);
 
   useEffect(() => {
     // Use onAuthStateChanged to listen for changes in authentication state
@@ -34,8 +36,25 @@ function page() {
 
  
   return (
-    <div className="flex items-center justify-center h-screen">
-      <div className="text-2xl text-gray-400">Welcome, {user.name}</div>
+    <div className="flex h-screen">
+      {/* Left side users */}
+      <div className="flex-shrink-0 w-3/12">
+        <Users userData={user} setSelectedChatroom={setSelectedChatroom}/>
+      </div>
+
+      {/* Right side chat room */}
+      <div className="flex-grow w-9/12">
+        {
+          selectedChatroom ? (<>
+          <div className="p-10 text-gray-400">Chat room selected</div>
+          </>):(<>
+          <div className="flex items-center justify-center h-full">
+            <div className="text-2xl text-gray-400">Select a chatroom</div>
+          </div>
+          </>)
+        }
+        
+      </div>
     </div>
   )
 }
