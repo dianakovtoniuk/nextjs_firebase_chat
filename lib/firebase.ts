@@ -1,16 +1,15 @@
-// firebase.js
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-    apiKey: "AIzaSyCFt0EadvPAIhJkdta8gqi-Ir9VWpA5DOI",
-    authDomain: "chat-app-b0868.firebaseapp.com",
-    projectId: "chat-app-b0868",
-    storageBucket: "chat-app-b0868.appspot.com",
-    messagingSenderId: "1075227084843",
-    appId: "1:1075227084843:web:c74a1cba89f07ec7f0026e",
-    measurementId: "G-L12R3QZJ53"
+    apiKey: "AIzaSyBHrBknoLYhwKRrs3xCXq3HORMNgRAI4P8",
+    authDomain: "qwerty-b20ab.firebaseapp.com",
+    projectId: "qwerty-b20ab",
+    storageBucket: "qwerty-b20ab.firebasestorage.app",
+    messagingSenderId: "145539216557",
+    appId: "1:145539216557:web:a8afdd2f6d0fbb3da1c224",
+    measurementId: "G-4QXCCK66YC"
 };
 
 const app = initializeApp(firebaseConfig);
