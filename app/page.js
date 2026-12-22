@@ -5,6 +5,7 @@ import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import Users from './components/Users';
+import ChatRoom from './components/ChatRoom';
 
 function page() {
   const auth = getAuth(app);
@@ -46,7 +47,7 @@ function page() {
       <div className="flex-grow w-9/12">
         {
           selectedChatroom ? (<>
-          <div className="p-10 text-gray-400">Chat room selected</div>
+          <ChatRoom user={user} selectedChatroom={selectedChatroom}/>
           </>):(<>
           <div className="flex items-center justify-center h-full">
             <div className="text-2xl text-gray-400">Select a chatroom</div>
