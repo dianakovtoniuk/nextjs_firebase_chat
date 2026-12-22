@@ -28,6 +28,7 @@ export interface Message {
   sender: string;
   content: string;
   time: Timestamp | null;
+  image?: string | null;
 }
 
 export interface FormErrors {

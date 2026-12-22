@@ -18,6 +18,7 @@ function ChatRoom({ selectedChatroom }: ChatRoomProps) {
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const [image, setImage] = useState<string | null>(null);
 
   useEffect(() => {
     // Scroll to the bottom when messages change
@@ -48,7 +49,7 @@ useEffect(() => {
  const sendMessage = async () => {
     const messagesCollection = collection(firestore, 'messages');
     // Check if the message is not empty
-  if (message == '') {
+  if (message == '' && image == '') {
     return;
   }
 
@@ -59,13 +60,15 @@ useEffect(() => {
       sender: me.id,
       content: message,
       time: serverTimestamp(),
+      image: image,
     };
 
     await addDoc(messagesCollection, newMessage);
     setMessage('');
+    setImage('');
     //send to chatroom by chatroom id and update last message
     const chatroomRef = doc(firestore, 'chatrooms', chatRoomId);
-    await updateDoc(chatroomRef, { lastMessage: message });
+    await updateDoc(chatroomRef, { lastMessage: message ? message : "Image" });
 
     // Clear the input field after sending the message
     
@@ -91,7 +94,7 @@ useEffect(() => {
       </div>
 
       {/* Input box at the bottom */}
-      <MessageInput sendMessage={sendMessage} message={message} setMessage={setMessage}/>
+      <MessageInput sendMessage={sendMessage} message={message} setMessage={setMessage} image={image} setImage={setImage}/>
     </div>
   );
 }
