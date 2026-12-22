@@ -36,37 +36,24 @@ function MessageInput({ sendMessage, message, setMessage, image, setImage }: Mes
   };
 
   const handleUpload = async () => {
-    if (!file) {
-      console.error('No file selected.');
-      return;
-    }
+      if (!file) return;
 
-    const storageRef = ref(storage, `images/${file.name}`);
-    const uploadTask = uploadBytesResumable(storageRef, file);
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 800 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
 
-    uploadTask.on(
-      'state_changed',
-      (snapshot) => {
-        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-        setUploadProgress(progress);
-      },
-      (error) => {
-        console.error('Error uploading file:', error.message);
-      },
-      () => {
-        // Upload complete, get download URL and log it
-        getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-          console.log('File available at', downloadURL);
-          // Reset file state and update message with download URL
-          setFile(null);
-          setImage(downloadURL);
-          // Clear image preview
-          setImagePreview(null);
-          (document.getElementById('my_modal_3') as HTMLDialogElement).close()
-        });
-      }
-    );
-  };
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+      setImage(canvas.toDataURL('image/jpeg', 0.7));
+      setFile(null);
+      setImagePreview(null);
+      (document.getElementById('my_modal_3') as HTMLDialogElement).close();
+    };
 
   const handleEmojiClick = (emojiData: EmojiClickData) => {
     // Append the selected emoji to the message state
