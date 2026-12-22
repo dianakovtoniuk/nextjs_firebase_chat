@@ -1,6 +1,7 @@
 # Next.js Firebase Chat
 
 Real-time one-to-one chat app built with Next.js and Firebase.
+![Chat screenshot](screenshots/chat.png)
 
 ## Features
 
